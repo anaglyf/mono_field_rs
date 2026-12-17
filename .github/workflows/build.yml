@@ -1,24 +1,23 @@
-name: Build Mac & Windows Executables PLEASE
+name: Build Mac & Windows Executables
 
 on:
 push:
-branches: [ main, master ]
-workflow_dispatch: # Allows manual one-click run from the Actions tab
+branches: ["main", "master"]
+workflow_dispatch:
 
 jobs:
 build:
-name: Build (${{ matrix.os }})
-runs-on: ${{ matrix.os }}
 strategy:
-fail-fast: false
 matrix:
 include:
 - os: macos-latest
 artifact_name: mono_field_rs-macOS
-binary_path: target/release/mono_field_rs
+bin_path: target/release/mono_field_rs
 - os: windows-latest
 artifact_name: mono_field_rs-Windows
-binary_path: target/release/mono_field_rs.exe
+bin_path: target/release/mono_field_rs.exe
+
+runs-on: ${{ matrix.os }}
 
 steps:
   - name: Checkout repository
@@ -27,15 +26,11 @@ steps:
   - name: Install Rust toolchain
     uses: dtolnay/rust-toolchain@stable
 
-  - name: Cache Cargo dependencies
-    uses: Swatinem/rust-cache@v2
-
-  - name: Build release executable
+  - name: Build release binary
     run: cargo build --release
 
-  - name: Upload compiled binary
+  - name: Upload executable artifact
     uses: actions/upload-artifact@v4
     with:
       name: ${{ matrix.artifact_name }}
-      path: ${{ matrix.binary_path }}
-      if-no-files-found: error
+      path: ${{ matrix.bin_path }}
