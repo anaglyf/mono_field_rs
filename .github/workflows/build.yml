@@ -2,14 +2,18 @@ name: Build Mac & Windows Executables
 
 on:
 push:
-branches: ["main", "master"]
+branches:
+- main
+- master
 workflow_dispatch:
 
 jobs:
 build:
 strategy:
 matrix:
-os: [macos-latest, windows-latest]
+os:
+- macos-latest
+- windows-latest
 
 runs-on: ${{ matrix.os }}
 
