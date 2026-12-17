@@ -1,4 +1,4 @@
-name: Build Mac & Windows Executables
+name: Build Mac & Windows Executables PLEASE
 
 on:
 push:
