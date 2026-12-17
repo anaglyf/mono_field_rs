@@ -9,13 +9,7 @@ jobs:
 build:
 strategy:
 matrix:
-include:
-- os: macos-latest
-artifact_name: mono_field_rs-macOS
-bin_path: target/release/mono_field_rs
-- os: windows-latest
-artifact_name: mono_field_rs-Windows
-bin_path: target/release/mono_field_rs.exe
+os: [macos-latest, windows-latest]
 
 runs-on: ${{ matrix.os }}
 
@@ -29,8 +23,16 @@ steps:
   - name: Build release binary
     run: cargo build --release
 
-  - name: Upload executable artifact
+  - name: Upload macOS executable
+    if: runner.os == 'macOS'
     uses: actions/upload-artifact@v4
     with:
-      name: ${{ matrix.artifact_name }}
-      path: ${{ matrix.bin_path }}
+      name: mono_field_rs-macOS
+      path: target/release/mono_field_rs
+
+  - name: Upload Windows executable
+    if: runner.os == 'Windows'
+    uses: actions/upload-artifact@v4
+    with:
+      name: mono_field_rs-Windows
+      path: target/release/mono_field_rs.exe
