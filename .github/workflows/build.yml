@@ -15,7 +15,7 @@ matrix:
 include:
 - os: macos-latest
 artifact_name: mono_field_rs-macOS
-binary_path: target/release/mono_field_rs
+binary_path: target/release/monofield
 - os: windows-latest
 artifact_name: mono_field_rs-Windows
 binary_path: target/release/mono_field_rs.exe
