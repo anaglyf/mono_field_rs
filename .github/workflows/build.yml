@@ -1,42 +1,49 @@
-name: Build Mac & Windows Executables
+
+name: Build
 
 on:
-push:
-branches:
-- main
-- master
-workflow_dispatch:
+  push:
+  workflow_dispatch:
 
 jobs:
-build:
-strategy:
-matrix:
-os:
-- macos-latest
-- windows-latest
+  macos:
+    name: Build for macOS
+    runs-on: macos-latest
 
-runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
 
-  - name: Install Rust toolchain
-    uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release
 
-  - name: Build release binary
-    run: cargo build --release
+      - name: Upload macOS binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: mono_field_rs-macOS
+          path: target/release/mono_field_rs
+          if-no-files-found: error
 
-  - name: Upload macOS executable
-    if: runner.os == 'macOS'
-    uses: actions/upload-artifact@v4
-    with:
-      name: mono_field_rs-macOS
-      path: target/release/mono_field_rs
+  windows:
+    name: Build for Windows
+    runs-on: windows-latest
 
-  - name: Upload Windows executable
-    if: runner.os == 'Windows'
-    uses: actions/upload-artifact@v4
-    with:
-      name: mono_field_rs-Windows
-      path: target/release/mono_field_rs.exe
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Upload Windows binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: mono_field_rs-Windows
+          path: target/release/mono_field_rs.exe
+          if-no-files-found: error
